@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Word Guessing Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff2e6;
+      color: #5a3e36;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #ffdab9;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      border: 2px solid #cd853f;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #cd853f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background-color: #a0522d;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #7a4e3a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Word Guessing Game</h1>
+    <p>Enter your guess below:</p>
+    <input type="text" id="guessInput" placeholder="Your guess..." />
+    <br>
+    <button id="submitGuess">Submit Guess</button>
+    <p id="message"></p>
+    <p id="hint"></p>
+    <button id="restartBtn" style="display: none;">Play Again</button>
+    <footer>
+      <p>Revica Bonon - BSIT 2A</p>
+    </footer>
+  </div>
+
+  <script>
+    const words = ['apple', 'banana', 'grape', 'orange', 'peach', 'mango', 'kiwi'];
+    let secretWord = words[Math.floor(Math.random() * words.length)];
+    let attemptsLeft = 5;
+    let gameOver = false;
+
+    const input = document.getElementById('guessInput');
+    const submitBtn = document.getElementById('submitGuess');
+    const message = document.getElementById('message');
+    const hint = document.getElementById('hint');
+    const restartBtn = document.getElementById('restartBtn');
+
+    console.log("Secret word (for testing):", secretWord); // For testing
+
+    // Hint
+    hint.innerText = `Hint: The word starts with '${secretWord[0].toUpperCase()}'`;
+
+    function checkGuess() {
+      if (gameOver) return;
+
+      const guess = input.value.trim().toLowerCase();
+
+      if (!guess) {
+        attemptsLeft--;
+        message.innerText = `Incorrect guess. You have ${attemptsLeft} attempts left. Try again!`;
+      } else if (guess === secretWord) {
+        message.innerText = '🎉 Congratulations! You guessed the secret word!';
+        document.body.style.backgroundColor = '#ffe4b5';
+        gameOver = true;
+        restartBtn.style.display = 'block';
+      } else {
+        attemptsLeft--;
+        if (attemptsLeft > 0) {
+          message.innerText = `Incorrect guess. You have ${attemptsLeft} attempts left. Try again!`;
+        } else {
+          message.innerText = `❌ Game over! The secret word was '${secretWord}'.`;
+          document.body.style.backgroundColor = '#f08080';
+          gameOver = true;
+          restartBtn.style.display = 'block';
+        }
+      }
+
+      input.value = '';
+      input.focus();
+    }
+
+    submitBtn.addEventListener('click', checkGuess);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        checkGuess();
+      }
+    });
+
+    restartBtn.addEventListener('click', () => {
+      location.reload();
+    });
+  </script>
+</body>
+</html>
